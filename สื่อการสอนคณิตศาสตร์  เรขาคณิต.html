@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สื่อการสอนเรขาคณิตครูยิ่ง - ประถมศึกษา</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
+        body { 
+            font-family: 'Sarabun', sans-serif; 
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #ffffff 100%);
+        }
+        
+        .shape-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .shape-hover:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+        
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .correct {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            animation: pulse 0.5s ease-in-out;
+        }
+        
+        .incorrect {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-full">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-blue-600 mb-4 floating">🔷 เรขาคณิตน่ารู้</h1>
+            <p class="text-xl text-blue-500 font-semibold">สำหรับนักเรียนประถมศึกษา</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <span class="text-4xl">📐</span>
+                <span class="text-4xl">📏</span>
+                <span class="text-4xl">⭕</span>
+                <span class="text-4xl">🔺</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-center mb-8">
+            <div class="bg-white rounded-full p-2 shadow-lg border-2 border-blue-200">
+                <button onclick="showSection('lessons')" id="lessonsBtn" class="px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 bg-blue-500 text-white shadow-md">บทเรียน</button>
+                <button onclick="showSection('game')" id="gameBtn" class="px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 text-blue-500 hover:bg-blue-50">เกมคำถาม</button>
+            </div>
+        </div>
+
+        <!-- Lessons Section -->
+        <div id="lessons" class="section">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Circle -->
+                <div class="bg-white rounded-2xl p-6 card-shadow border-2 border-blue-100 hover:border-blue-300 transition-all duration-300">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4">🔵 วงกลม</h3>
+                        <div class="bg-blue-50 rounded-xl p-6 mb-4">
+                            <svg width="120" height="120" class="mx-auto shape-hover">
+                                <circle cx="60" cy="60" r="45" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>
+                                <circle cx="60" cy="60" r="3" fill="#3b82f6"/>
+                                <line x1="60" y1="60" x2="105" y2="60" stroke="#3b82f6" stroke-width="3"/>
+                                <text x="82" y="55" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="bold">r</text>
+                            </svg>
+                        </div>
+                        <p class="text-blue-700 font-semibold text-lg">รูปกลมๆ ไม่มีมุม</p>
+                        <p class="text-blue-600 mt-2">มีจุดศูนย์กลางและรัศมี</p>
+                    </div>
+                </div>
+
+                <!-- Square -->
+                <div class="bg-white rounded-2xl p-6 card-shadow border-2 border-blue-100 hover:border-blue-300 transition-all duration-300">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4">🟦 สี่เหลี่ยมจัตุรัส</h3>
+                        <div class="bg-blue-50 rounded-xl p-6 mb-4">
+                            <svg width="120" height="120" class="mx-auto shape-hover">
+                                <rect x="25" y="25" width="70" height="70" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>
+                                <text x="60" y="15" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">ด้านเท่ากันทุกด้าน</text>
+                            </svg>
+                        </div>
+                        <p class="text-blue-700 font-semibold text-lg">4 ด้านเท่ากัน</p>
+                        <p class="text-blue-600 mt-2">4 มุมฉาก (90°)</p>
+                    </div>
+                </div>
+
+                <!-- Triangle -->
+                <div class="bg-white rounded-2xl p-6 card-shadow border-2 border-blue-100 hover:border-blue-300 transition-all duration-300">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4">🔺 สามเหลี่ยม</h3>
+                        <div class="bg-blue-50 rounded-xl p-6 mb-4">
+                            <svg width="120" height="120" class="mx-auto shape-hover">
+                                <polygon points="60,20 25,90 95,90" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>
+                                <text x="60" y="110" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">3 ด้าน 3 มุม</text>
+                            </svg>
+                        </div>
+                        <p class="text-blue-700 font-semibold text-lg">มี 3 ด้าน</p>
+                        <p class="text-blue-600 mt-2">มี 3 มุม</p>
+                    </div>
+                </div>
+
+                <!-- Rectangle -->
+                <div class="bg-white rounded-2xl p-6 card-shadow border-2 border-blue-100 hover:border-blue-300 transition-all duration-300">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4">▭ สี่เหลี่ยมผืนผ้า</h3>
+                        <div class="bg-blue-50 rounded-xl p-6 mb-4">
+                            <svg width="120" height="120" class="mx-auto shape-hover">
+                                <rect x="20" y="35" width="80" height="50" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>
+                                <text x="60" y="25" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">ยาว</text>
+                                <text x="10" y="65" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">กว้าง</text>
+                            </svg>
+                        </div>
+                        <p class="text-blue-700 font-semibold text-lg">ด้านตรงข้ามเท่ากัน</p>
+                        <p class="text-blue-600 mt-2">4 มุมฉาก</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fun Facts -->
+            <div class="bg-white rounded-2xl p-8 card-shadow border-2 border-blue-100 mb-8">
+                <h2 class="text-3xl font-bold text-blue-600 text-center mb-6">🌟 ความรู้น่ารู้</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-700 mb-3">🔍 การนับด้าน</h3>
+                        <ul class="space-y-2 text-blue-600">
+                            <li>• วงกลม = ไม่มีด้าน</li>
+                            <li>• สามเหลี่ยม = 3 ด้าน</li>
+                            <li>• สี่เหลี่ยม = 4 ด้าน</li>
+                        </ul>
+                    </div>
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-700 mb-3">📐 การนับมุม</h3>
+                        <ul class="space-y-2 text-blue-600">
+                            <li>• วงกลม = ไม่มีมุม</li>
+                            <li>• สามเหลี่ยม = 3 มุม</li>
+                            <li>• สี่เหลี่ยม = 4 มุม</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Shape Identifier -->
+            <div class="bg-white rounded-2xl p-8 card-shadow border-2 border-blue-100">
+                <h2 class="text-3xl font-bold text-blue-600 text-center mb-6">🎯 ทายรูปทรง</h2>
+                <div class="text-center">
+                    <div id="shapeDisplay" class="bg-blue-50 rounded-xl p-8 mb-6 inline-block">
+                        <svg width="150" height="150" id="randomShape">
+                            <circle cx="75" cy="75" r="60" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <div class="space-x-4 mb-4">
+                        <button onclick="generateRandomShape()" class="bg-blue-500 text-white px-6 py-3 rounded-xl font-bold text-lg hover:bg-blue-600 transition-colors duration-300 shadow-md">สุ่มรูปทรงใหม่</button>
+                    </div>
+                    <p id="shapeAnswer" class="text-xl font-bold text-blue-700"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Section -->
+        <div id="game" class="section hidden">
+            <div class="bg-white rounded-2xl p-8 card-shadow border-2 border-blue-100">
+                <h2 class="text-3xl font-bold text-blue-600 text-center mb-8">🎮 เกมตอบคำถามเรขาคณิต</h2>
+                
+                <div id="gameContainer">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="text-xl font-bold text-blue-600" id="questionNumber">คำถามที่ 1/5</div>
+                            <div class="text-xl font-bold text-blue-600" id="scoreDisplay">คะแนน: 0/5</div>
+                        </div>
+                        <div class="bg-blue-50 rounded-xl p-2">
+                            <div class="bg-blue-500 h-3 rounded-lg transition-all duration-300" id="progressBar" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-blue-700 mb-6" id="questionText">กำลังโหลดคำถาม...</h3>
+                        <div id="questionImage" class="bg-blue-50 rounded-xl p-8 mb-6 inline-block"></div>
+                    </div>
+                    
+                    <div id="options" class="grid md:grid-cols-2 gap-4 mb-8"></div>
+                    
+                    <div class="text-center">
+                        <button onclick="nextQuestion()" id="nextBtn" class="bg-blue-500 text-white px-8 py-3 rounded-xl font-bold text-lg hover:bg-blue-600 transition-colors duration-300 shadow-md hidden">คำถามถัดไป</button>
+                    </div>
+                </div>
+                
+                <div id="gameResults" class="hidden text-center">
+                    <div class="text-6xl mb-4">🏆</div>
+                    <h3 class="text-3xl font-bold text-blue-600 mb-4">เยี่ยมมาก!</h3>
+                    <div id="finalScore" class="text-2xl text-blue-700 mb-6"></div>
+                    <div id="encouragement" class="text-xl text-blue-600 mb-8"></div>
+                    <button onclick="restartGame()" class="bg-blue-500 text-white px-8 py-3 rounded-xl font-bold text-lg hover:bg-blue-600 transition-colors duration-300 shadow-md">เล่นใหม่อีกครั้ง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-600 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg font-semibold">จัดทำโดย คุณครูยุทธณา นาวิกานุภาพ</p>
+            <p class="text-blue-200 mt-2">สื่อการสอนเรขาคณิต ระดับประถมศึกษา</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentSection = 'lessons';
+        let gameQuestions = [
+            {
+                question: "รูปทรงนี้เรียกว่าอะไร?",
+                image: '<svg width="120" height="120"><circle cx="60" cy="60" r="45" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/></svg>',
+                options: ["วงกลม", "สี่เหลี่ยม", "สามเหลี่ยม", "ดาว"],
+                correct: 0,
+                explanation: "นี่คือวงกลม เพราะเป็นรูปกลมๆ ไม่มีมุมและไม่มีด้าน"
+            },
+            {
+                question: "สามเหลี่ยมมีกี่ด้าน?",
+                image: '<svg width="120" height="120"><polygon points="60,20 25,90 95,90" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/></svg>',
+                options: ["2 ด้าน", "3 ด้าน", "4 ด้าน", "5 ด้าน"],
+                correct: 1,
+                explanation: "สามเหลี่ยมมี 3 ด้าน และมี 3 มุม"
+            },
+            {
+                question: "สี่เหลี่ยมจัตุรัสมีกี่มุมฉาก?",
+                image: '<svg width="120" height="120"><rect x="25" y="25" width="70" height="70" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/></svg>',
+                options: ["2 มุม", "3 มุม", "4 มุม", "5 มุม"],
+                correct: 2,
+                explanation: "สี่เหลี่ยมจัตุรัสมี 4 มุมฉาก (90 องศา) ทุกมุม"
+            },
+            {
+                question: "รูปทรงใดที่ไม่มีด้านและไม่มีมุม?",
+                image: '<svg width="120" height="120"><circle cx="60" cy="60" r="45" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/><rect x="20" y="20" width="40" height="40" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/><polygon points="100,30 85,60 115,60" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/></svg>',
+                options: ["สามเหลี่ยม", "สี่เหลี่ยม", "วงกลม", "ดาว"],
+                correct: 2,
+                explanation: "วงกลมไม่มีด้านและไม่มีมุม เป็นเส้นโค้งปิดรอบ"
+            },
+            {
+                question: "สี่เหลี่ยมผืนผ้ามีด้านตรงข้ามกันกี่คู่ที่เท่ากัน?",
+                image: '<svg width="120" height="120"><rect x="20" y="35" width="80" height="50" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/></svg>',
+                options: ["1 คู่", "2 คู่", "3 คู่", "4 คู่"],
+                correct: 1,
+                explanation: "สี่เหลี่ยมผืนผ้ามีด้านตรงข้ามกัน 2 คู่ที่เท่ากัน (ด้านยาวกับด้านยาว, ด้านสั้นกับด้านสั้น)"
+            }
+        ];
+        
+        let currentQuestionIndex = 0;
+        let gameScore = 0;
+        let selectedAnswer = null;
+        let shapes = ['circle', 'square', 'triangle', 'rectangle'];
+        let shapeNames = ['วงกลม', 'สี่เหลี่ยมจัตุรัส', 'สามเหลี่ยม', 'สี่เหลี่ยมผืนผ้า'];
+
+        // Section navigation
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(section).classList.remove('hidden');
+            
+            document.querySelectorAll('button[onclick^="showSection"]').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white', 'shadow-md');
+                btn.classList.add('text-blue-500', 'hover:bg-blue-50');
+            });
+            
+            document.getElementById(section + 'Btn').classList.remove('text-blue-500', 'hover:bg-blue-50');
+            document.getElementById(section + 'Btn').classList.add('bg-blue-500', 'text-white', 'shadow-md');
+            
+            currentSection = section;
+        }
+
+        // Random shape generator
+        function generateRandomShape() {
+            const shapeIndex = Math.floor(Math.random() * shapes.length);
+            const shapeName = shapes[shapeIndex];
+            const svg = document.getElementById('randomShape');
+            
+            svg.innerHTML = '';
+            
+            switch(shapeName) {
+                case 'circle':
+                    svg.innerHTML = '<circle cx="75" cy="75" r="60" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>';
+                    break;
+                case 'square':
+                    svg.innerHTML = '<rect x="25" y="25" width="100" height="100" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>';
+                    break;
+                case 'triangle':
+                    svg.innerHTML = '<polygon points="75,15 25,125 125,125" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>';
+                    break;
+                case 'rectangle':
+                    svg.innerHTML = '<rect x="15" y="45" width="120" height="60" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>';
+                    break;
+            }
+            
+            document.getElementById('shapeAnswer').textContent = `นี่คือ ${shapeNames[shapeIndex]}`;
+        }
+
+        // Game functions
+        function loadQuestion() {
+            if (currentQuestionIndex >= gameQuestions.length) {
+                showGameResults();
+                return;
+            }
+            
+            const question = gameQuestions[currentQuestionIndex];
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('questionImage').innerHTML = question.image;
+            document.getElementById('questionNumber').textContent = `คำถามที่ ${currentQuestionIndex + 1}/${gameQuestions.length}`;
+            
+            // Update progress bar
+            const progress = ((currentQuestionIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option bg-blue-50 border-2 border-blue-200 p-4 rounded-xl cursor-pointer text-center font-bold text-lg text-blue-700 hover:bg-blue-100';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index, optionDiv);
+                optionsDiv.appendChild(optionDiv);
+            });
+            
+            document.getElementById('nextBtn').classList.add('hidden');
+            selectedAnswer = null;
+        }
+
+        function selectAnswer(answerIndex, optionElement) {
+            if (selectedAnswer !== null) return;
+            
+            selectedAnswer = answerIndex;
+            const question = gameQuestions[currentQuestionIndex];
+            
+            document.querySelectorAll('.quiz-option').forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                    option.classList.remove('bg-blue-50', 'border-blue-200', 'text-blue-700');
+                } else if (index === answerIndex && answerIndex !== question.correct) {
+                    option.classList.add('incorrect');
+                    option.classList.remove('bg-blue-50', 'border-blue-200', 'text-blue-700');
+                }
+                option.style.pointerEvents = 'none';
+            });
+            
+            if (answerIndex === question.correct) {
+                gameScore++;
+                document.getElementById('scoreDisplay').textContent = `คะแนน: ${gameScore}/${gameQuestions.length}`;
+            }
+            
+            setTimeout(() => {
+                alert(`${answerIndex === question.correct ? '✅ ถูกต้อง!' : '❌ ผิด!'}\n\n${question.explanation}`);
+                document.getElementById('nextBtn').classList.remove('hidden');
+            }, 1000);
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function showGameResults() {
+            document.getElementById('gameContainer').classList.add('hidden');
+            document.getElementById('gameResults').classList.remove('hidden');
+            
+            const percentage = Math.round((gameScore / gameQuestions.length) * 100);
+            let encouragementText = '';
+            let emoji = '';
+            
+            if (percentage === 100) {
+                encouragementText = 'สุดยอด! คุณตอบถูกทุกข้อ! 🌟';
+                emoji = '🏆';
+            } else if (percentage >= 80) {
+                encouragementText = 'เก่งมาก! คุณเข้าใจเรขาคณิตดีแล้ว! 👏';
+                emoji = '🥇';
+            } else if (percentage >= 60) {
+                encouragementText = 'ดีใจ! คุณทำได้ดี ลองเล่นอีกครั้งนะ! 😊';
+                emoji = '🥈';
+            } else {
+                encouragementText = 'ไม่เป็นไร! ลองทบทวนบทเรียนแล้วเล่นใหม่นะ! 💪';
+                emoji = '🥉';
+            }
+            
+            document.getElementById('finalScore').textContent = `คะแนนของคุณ: ${gameScore}/${gameQuestions.length} (${percentage}%)`;
+            document.getElementById('encouragement').textContent = encouragementText;
+            document.querySelector('#gameResults .text-6xl').textContent = emoji;
+        }
+
+        function restartGame() {
+            currentQuestionIndex = 0;
+            gameScore = 0;
+            selectedAnswer = null;
+            
+            document.getElementById('gameContainer').classList.remove('hidden');
+            document.getElementById('gameResults').classList.add('hidden');
+            document.getElementById('scoreDisplay').textContent = 'คะแนน: 0/5';
+            
+            loadQuestion();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            generateRandomShape();
+            loadQuestion();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98b2aebc00677335',t:'MTc1OTg5NTUxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
